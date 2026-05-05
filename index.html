@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Hulpmaatje - Lessen met video</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#5d6979;--blue:#1f4e79;
+  --orange:#ff7a00;--green:#168a4a;--red:#b42318;--yellow:#b96b00;--line:#d9e2ef;
+  --shadow:0 12px 30px rgba(23,32,51,.10);--radius:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eaf2fb 0%,var(--bg) 45%,#fff 100%);color:var(--text);line-height:1.45}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--orange),#ffc266);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 8px 20px rgba(255,122,0,.25)}
+h1{font-size:20px;margin:0}.sub{font-size:13px;color:var(--muted);margin:2px 0 0}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:8px}.hero h2{font-size:32px;line-height:1.08;margin:0 0 12px}.hero p{font-size:17px;color:var(--muted);margin:0 0 12px}
+.warning{background:#fff7ed;border-left:7px solid var(--orange);color:#4a2a00}
+.tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:18px 0}
+button,.btn{border:0;border-radius:16px;padding:12px 14px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;font-size:15px;text-align:center;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{filter:brightness(.98);transform:translateY(-1px)}button.active{background:var(--orange)}button.secondary{background:#eaf1f8;color:var(--blue);border:1px solid var(--line)}button.danger{background:var(--red)}button.safe{background:var(--green)}button.warn{background:var(--yellow)}
+.section{display:none}.section.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{border:1px solid var(--line);background:#f8fbff;border-radius:16px;padding:14px;margin:12px 0}.box h4{margin:0 0 8px;color:var(--blue)}
+.status{padding:12px 14px;border-radius:14px;margin:12px 0;font-weight:800}.status.safe{background:#ecfdf3;color:#067647;border:1px solid #abefc6}.status.warn{background:#fffaeb;color:#93370d;border:1px solid #fedf89}.status.danger{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+details{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0}summary{font-weight:900;cursor:pointer;font-size:18px;color:var(--blue)}
+.meta{font-size:14px;color:var(--muted)}ul,ol{margin:8px 0 0 20px;padding:0}li{margin:6px 0}
+.video{background:#102033;color:#fff;border-radius:18px;padding:16px;margin:12px 0}.video h4{margin:0 0 8px;color:#fff}.video a{background:#fff;color:#102033;border-radius:14px;padding:10px 12px;text-decoration:none;font-weight:900;display:inline-block;margin-top:8px}.video .note{font-size:13px;color:#d6e4f2}
+label{display:block;font-weight:800;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:16px;font-family:inherit;background:#fff}textarea{min-height:96px;resize:vertical}
+.output{white-space:pre-wrap;background:#102033;color:#fff;border-radius:18px;padding:16px;min-height:90px;overflow:auto}
+.scenario{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:10px}.scenario h3{margin:0;color:var(--blue)}.tag{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:5px 9px;background:#eaf1f8;color:var(--blue)}
+.answer{width:100%;text-align:left;background:#f8fbff;color:var(--text);border:1px solid var(--line);font-weight:700;margin:6px 0}.answer.correct{background:#ecfdf3;border-color:#75e0a7;color:#067647}.answer.wrong{background:#fef3f2;border-color:#fda29b;color:#b42318}
+.progress{height:14px;background:#e7edf5;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green));transition:.3s}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#eaf1f8;color:var(--blue)}
+.footer{margin-top:26px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:950px){.hero,.grid2,.grid3{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:26px}}
+@media print{header,.tabs,button,.btn{display:none!important}body{background:#fff}.section{display:block!important}.card{box-shadow:none;break-inside:avoid}main{padding:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+  <div class="brand"><div class="logo">AI</div><div><h1>AI Hulpmaatje</h1><p class="sub">Lessen met video, opdrachten en veiligheid</p></div></div>
+  <button class="secondary" onclick="window.print()">Print / PDF</button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="card">
+    <h2>AI gebruiken om zelfstandiger te worden.</h2>
+    <p>Voor leerjaar 3 Praktijkonderwijs. Leerlingen leren AI inzetten bij school, praktijk, solliciteren, aanvragen en veilig online handelen.</p>
+    <p><strong>Lesritme:</strong> doel → uitleg → gesprek → video → opdracht → terugkoppeling → exit-ticket.</p>
+  </div>
+  <div class="card warning">
+    <strong>Belangrijke afspraak</strong>
+    <p>AI mag helpen. Jij blijft controleren. Deel nooit wachtwoorden, pincodes, BSN, adres, privéfoto’s of gevoelige problemen met AI.</p>
+    <p>Bij druk, dreiging, geld, schaamte of twijfel: stop en vraag hulp.</p>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-target="lessen">7 lessen</button>
+  <button class="tab" data-target="videooverzicht">Video's</button>
+  <button class="tab" data-target="promptmaker">Promptmaker</button>
+  <button class="tab" data-target="veiligheidscheck">Veiligheidscheck</button>
+  <button class="tab" data-target="situaties">Situaties</button>
+  <button class="tab" data-target="quiz">Quiz</button>
+  <button class="tab danger" data-target="noodhulp">Noodhulp</button>
+  <button class="tab secondary" data-target="docent">Docent</button>
+</nav>
+
+<section id="lessen" class="section active"><div class="card"><h2>Lessenreeks met video</h2><p class="meta">Gebruik per les bij voorkeur één hoofdvideo. Extra video's staan in het video-overzicht.</p><div id="lessonList"></div></div></section>
+<section id="videooverzicht" class="section"><div class="card"><h2>Video-overzicht</h2><p>Bekijk video's vooraf. Kies per les één hoofdvideo om rust en duidelijkheid te houden.</p><div id="videoList" class="grid2"></div></div></section>
+
+<section id="promptmaker" class="section">
+<div class="card"><h2>Promptmaker</h2><p>Laat leerlingen eerst de veiligheidscheck doen. Daarna maken zij een duidelijke prompt.</p>
+<div class="grid2"><div>
+<label>Waar wil je hulp bij?</label><select id="pmTask"><option>Een sollicitatiebrief maken</option><option>Een mail naar een bedrijf schrijven</option><option>Een schoolopdracht begrijpen</option><option>Een stappenplan maken</option><option>Oefenen voor bromfiets theorie</option><option>Een abonnement of simkaart vergelijken</option><option>Een klacht netjes opschrijven</option><option>Een telefoongesprek voorbereiden</option></select>
+<label>Mijn situatie</label><textarea id="pmSituation" placeholder="Voorbeeld: Ik ben 15 jaar en wil solliciteren bij een supermarkt."></textarea>
+<label>Welke hulp wil je?</label><select id="pmFormat"><option>Stappenplan</option><option>Voorbeeldtekst</option><option>Uitleg in makkelijke taal</option><option>Oefenvragen</option><option>Checklist</option><option>Vergelijking met plus- en minpunten</option></select>
+<label>Taalniveau</label><select id="pmTone"><option>Makkelijke taal, korte zinnen</option><option>Netjes en professioneel</option><option>Rustig en duidelijk</option><option>Alsof je het uitlegt aan een leerling van 15 jaar</option></select>
+<button onclick="makePrompt()">Maak prompt</button>
+</div><div><label>Jouw prompt</label><div class="output" id="promptOutput">Je prompt komt hier.</div><button class="secondary" onclick="copyText('promptOutput')">Kopieer prompt</button></div></div>
+</div></section>
+
+<section id="veiligheidscheck" class="section"><div class="card"><h2>Veiligheidscheck</h2><p>Als je “ja” of “ik twijfel” kiest, bespreek je dit eerst met een volwassene.</p><div id="safetyQuestions"></div><button onclick="runSafetyCheck()">Controleer</button><button class="secondary" onclick="resetSafety()">Reset</button><div id="safetyResult"></div></div></section>
+<section id="situaties" class="section"><div class="card"><h2>Situatiekaarten</h2><div class="grid3" id="scenarioGrid"></div></div></section>
+
+<section id="quiz" class="section"><div class="card"><h2>Quiz</h2><div class="progress"><span id="quizProgress"></span></div><p><strong>Score:</strong> <span id="score">0</span> / <span id="total">0</span></p><div id="quizCard"></div><button onclick="nextQuestion()">Volgende vraag</button><button class="secondary" onclick="restartQuiz()">Opnieuw</button></div></section>
+
+<section id="noodhulp" class="section">
+<div class="card"><h2>Noodhulp: als het misgaat</h2><div class="status danger">Voel je druk, angst, schaamte of dreiging? Stop. Je hoeft dit niet alleen op te lossen.</div>
+<div class="grid2">
+<div class="box"><h4>Bij afpersing of nare beelden</h4><ul><li>Stop met reageren.</li><li>Betaal niets.</li><li>Stuur niets extra.</li><li>Maak screenshots en bewaar berichten.</li><li>Praat met een ouder, mentor, docent of vertrouwenspersoon.</li><li>Doe melding of aangifte als dat nodig is.</li></ul></div>
+<div class="box"><h4>Bij nepagent, nepbank of verdachte link</h4><ul><li>Geef nooit pincode, wachtwoord of bankpas af.</li><li>Klik niet op verdachte links.</li><li>Bel zelf het officiële nummer.</li><li>Laat je niet opjagen.</li><li>Vraag hulp vóórdat je betaalt of iets invult.</li></ul></div>
+</div>
+<div class="box"><h4>Hulpbronnen</h4><ul><li><a href="https://www.politie.nl" target="_blank">Politie.nl</a></li><li><a href="https://www.slachtofferhulp.nl" target="_blank">Slachtofferhulp Nederland</a></li><li><a href="https://veiliginternetten.nl" target="_blank">Veilig Internetten</a></li><li><a href="https://www.meldknop.nl" target="_blank">Meldknop.nl</a></li></ul></div>
+</div></section>
+
+<section id="docent" class="section">
+<div class="card"><h2>Docentmodus</h2>
+<div class="grid2">
+<div class="box"><h4>Didactische aanpak</h4><ul><li>Start met een herkenbare situatie.</li><li>Geef maximaal 8 minuten uitleg.</li><li>Gebruik één video per les.</li><li>Laat leerlingen gericht kijken met een kijkvraag.</li><li>Laat leerlingen oefenen met AI.</li><li>Koppel altijd terug naar veiligheid.</li></ul></div>
+<div class="box"><h4>Lesritme 50 minuten</h4><ul><li>5 min: startcasus</li><li>7 min: uitleg</li><li>8 min: video + kijkvraag</li><li>8 min: gesprek</li><li>17 min: opdracht</li><li>5 min: terugkoppeling en exit-ticket</li></ul></div>
+</div>
+<h3>Rubric eindopdracht</h3>
+<table><thead><tr><th>Onderdeel</th><th>Voldoende</th><th>Goed</th></tr></thead><tbody>
+<tr><td>AI gebruiken</td><td>Leerling kan AI om hulp vragen.</td><td>Leerling maakt een duidelijke prompt met situatie en controle.</td></tr>
+<tr><td>Zelfredzaamheid</td><td>Leerling kan een stappenplan volgen.</td><td>Leerling past AI-hulp toe in een echte situatie.</td></tr>
+<tr><td>Veiligheid</td><td>Leerling noemt risico’s.</td><td>Leerling herkent druk, oplichting, privégegevens en nepbeelden.</td></tr>
+<tr><td>Controle</td><td>Leerling controleert met hulp.</td><td>Leerling controleert bron, tekst en persoonlijke gegevens zelfstandig.</td></tr>
+</tbody></table>
+</div></section>
+
+<p class="footer">Onderwijsapp. Gebruik bij officiële aanvragen altijd officiële websites. Gebruik bij gevaar echte hulp: ouder, docent, mentor, vertrouwenspersoon, politie of Slachtofferhulp.</p>
+</main>
+
+<script>
+const videos=[
+{les:1,titel:"Wat is artificiële intelligentie?",url:"https://www.youtube.com/watch?v=xHcv99wuUwA",waarom:"Eenvoudige uitleg over AI met herkenbare voorbeelden.",letop:"Geschikt als startvideo."},
+{les:1,titel:"Wat vind jij van AI? - HoezoMediawijs",url:"https://www.youtube.com/watch?v=FPgaj57NgLo",waarom:"Tieners praten over AI. Goed voor gesprek.",letop:"Gebruik als gesprekstarter."},
+{les:2,titel:"ChatGPT voor beginners",url:"https://www.youtube.com/watch?v=nSxRP4kbpxQ",waarom:"Laat zien hoe ChatGPT werkt.",letop:"Kies een kort fragment, niet de hele video."},
+{les:3,titel:"Wat kun je allemaal met AI?",url:"https://www.youtube.com/watch?v=DAQwuuuMaIc",waarom:"Praktische voorbeelden van AI-gebruik.",letop:"Geschikt voor school en dagelijks gebruik."},
+{les:5,titel:"Phishing: wat is het en hoe herken je het?",url:"https://www.youtube.com/watch?v=uAWSRNbXW1s",waarom:"Duidelijke uitleg over phishing.",letop:"Laat leerlingen alarmsignalen noteren."},
+{les:6,titel:"Word jij afgeperst vanwege een naaktfoto of naaktvideo? - Politie",url:"https://www.youtube.com/watch?v=M6lOK_b_PMA",waarom:"Directe uitleg over sextortion en hulp zoeken.",letop:"Altijd vooraf bekijken en rustig nabespreken."},
+{les:6,titel:"Wat kun je doen als je online wordt afgeperst met je naaktfoto? - Politie",url:"https://www.youtube.com/watch?v=KyeakO2qqqs",waarom:"Kort en handelingsgericht.",letop:"Geschikt als alternatief voor de langere politie-video."},
+{les:7,titel:"Deepfake-video met Virgil van Dijk gaat viral - Jeugdjournaal",url:"https://www.youtube.com/watch?v=BX-a6TSoKlQ",waarom:"Laat zien dat video echt kan lijken maar nep is.",letop:"Goede prikkelende starter."},
+{les:7,titel:"Kun jij nog zien of een video echt is of gemaakt met AI? - Jeugdjournaal",url:"https://www.youtube.com/shorts/uHaJH0ojL8s",waarom:"Korte prikkel over AI-video’s.",letop:"Gebruik als korte starter."},
+{les:7,titel:"Mag AI mijn gezicht gebruiken? - Klokhuis over AI",url:"https://www.youtube.com/watch?v=fQgoTz3-8qM",waarom:"Gaat over AI, gezicht, beeld en privacy.",letop:"Sterk voor privacygesprek."}
+];
+
+const lessons=[
+{title:"Les 1 - Wat is AI?",goal:"De leerling legt uit wat AI is en noemt 3 veilige toepassingen.",theory:"AI is een digitale hulp. AI kan uitleg geven, ideeën bedenken, tekst verbeteren en stappenplannen maken. AI kan ook fouten maken.",video:0,kijk:"Waar kom jij AI al tegen?",talk:["Wanneer is AI handig?","Wanneer moet je AI controleren?","Wat mag AI niet voor jou beslissen?"],tasks:["Vraag AI: leg uit wat AI is in makkelijke taal.","Noem 5 voorbeelden voor school.","Noem 5 voorbeelden voor dagelijks leven."],back:"Noem één situatie waarin AI jou zelfstandiger kan maken.",exit:"Vandaag snap ik dat AI..."},
+{title:"Les 2 - Goede prompts maken",goal:"De leerling maakt een duidelijke prompt met taak, situatie en controle.",theory:"Hoe duidelijker jouw vraag, hoe beter AI helpt. Gebruik: wie ben ik, wat wil ik, waarvoor, welke taal en wat moet AI controleren.",video:2,kijk:"Wat moet je duidelijk vertellen aan AI?",talk:["Waarom is 'maak brief' geen goede prompt?","Wat moet AI eerst vragen?","Welke informatie laat je weg?"],tasks:["Verbeter: 'Maak mail'.","Verbeter: 'Help sollicitatie'.","Maak een prompt voor een schoolopdracht."],back:"Laat één prompt zien en leg uit waarom die goed is.",exit:"Mijn beste prompt vandaag was..."},
+{title:"Les 3 - AI voor school en praktijkvakken",goal:"De leerling gebruikt AI als hulpmiddel bij AVO of praktijkvak.",theory:"AI kan moeilijke taal makkelijker maken, oefenvragen maken en stappen uitleggen. Bij machines en veiligheid beslist de docent.",video:3,kijk:"Welke AI-hulp kun jij op school gebruiken?",talk:["Mag AI je werk maken?","Wanneer leer je zelf nog genoeg?","Wat controleer je bij praktijkadvies?"],tasks:["Kies één vak waar je moeite mee hebt.","Vraag AI om uitleg in makkelijke taal.","Laat AI 5 oefenvragen maken."],back:"Wat begreep je nu beter? Wat moet de docent controleren?",exit:"AI kan mij helpen bij..."},
+{title:"Les 4 - AI in het echte leven",goal:"De leerling gebruikt AI voor solliciteren, aanvragen of vergelijken.",theory:"AI kan helpen met taal, voorbereiding en stappen. Jij controleert officiële websites, kosten en persoonlijke gegevens.",video:3,kijk:"Welke taak uit de video past bij het echte leven?",talk:["Waarvoor zou jij AI buiten school gebruiken?","Wat moet je zelf controleren?","Wanneer vraag je hulp?"],tasks:["Maak een sollicitatieprompt voor een supermarkt.","Vergelijk 3 fictieve simkaarten.","Maak een belscript voor een bedrijf."],back:"Wat deed AI goed? Waar kan iemand jou misleiden?",exit:"Voordat ik iets betaal of aanvraag, controleer ik..."},
+{title:"Les 5 - Phishing, nepagenten en oplichting",goal:"De leerling herkent druk, verdachte links en nepberichten.",theory:"Oplichters gebruiken haast, angst en vertrouwen. Ze vragen om geld, codes, bankpassen of klikken op links.",video:4,kijk:"Welke alarmsignalen zie je in de video?",talk:["Waarom werkt haast zo goed?","Wat doe je met een verdachte link?","Waarom geef je nooit codes door?"],tasks:["Beoordeel 5 nepberichten: veilig, twijfel of gevaarlijk.","Schrijf per bericht het risico op.","Bedenk wie je om hulp vraagt."],back:"Welk waarschuwingssignaal uit de video zag je terug?",exit:"Een alarmsignaal is..."},
+{title:"Les 6 - Sextortion, grooming, loverboys en online druk",goal:"De leerling weet wat hij doet bij dreiging, schaamte of afpersing.",theory:"Daders gebruiken geheimhouding, druk, aandacht of dreiging. Schaamte is precies wat de dader wil. Hulp vragen is sterk.",video:5,kijk:"Wat moet je doen als iemand jou onder druk zet?",talk:["Waarom durven jongeren soms niets te zeggen?","Waarom moet je niet betalen?","Wie kun je vertrouwen?"],tasks:["Maak een persoonlijke noodkaart.","Schrijf 5 stappen bij online afpersing.","Oefen de zin: 'Ik wil dit niet. Ik ga hulp vragen.'"],back:"Koppel je noodkaart aan de video: welke stap kwam terug?",exit:"Als iemand mij onder druk zet, dan..."},
+{title:"Les 7 - Deepfakes, nepbeelden en AI-misleiding",goal:"De leerling weet dat beelden, stemmen en video’s nep kunnen zijn.",theory:"AI kan foto’s, stemmen en video’s maken die echt lijken. Eerst controleren, dan pas geloven of delen.",video:7,kijk:"Waarom lijkt de video echt?",talk:["Hoe controleer je of iets echt is?","Wat doe je niet als je twijfelt?","Waarom kan doorsturen schadelijk zijn?"],tasks:["Bekijk 3 situaties met nepbeeld of nepstem.","Schrijf op: wat weet ik zeker?","Maak een controleplan in 4 stappen."],back:"Gebruik de kernzin: eerst controleren, dan pas delen.",exit:"Als ik twijfel aan beeld of geluid, dan..."}
+];
+
+const scenarios=[
+["Solliciteren","Werk","Laat AI een korte nette brief maken. Controleer of jij begrijpt wat er staat.","Zet geen privégegevens in de prompt."],
+["Bromfiets theorie","Regelen","Laat AI een leerplanning en oefenvragen maken. Controleer bij officiële sites.","Betaal alleen via officiële websites."],
+["Simkaart kiezen","Geld","Laat AI opties vergelijken op prijs, looptijd en data.","Let op tijdelijke korting en kleine lettertjes."],
+["Moeilijke tekst","School","Laat AI de tekst eenvoudiger uitleggen en vragen maken.","Kopieer niet zomaar."],
+["Raar WhatsApp-bericht","Veiligheid","Laat AI het bericht beoordelen zonder privégegevens.","Klik niet op links. Vraag hulp."],
+["Dreiging met foto’s","Nood","Gebruik het noodplan. Vraag echte hulp.","Betaal niet. Stuur niets extra."],
+["Klacht schrijven","Schrijven","Laat AI een nette klacht maken met gewenste oplossing.","Blijf netjes en feitelijk."],
+["Telefoongesprek","Zelfstandig","Laat AI een belscript maken.","Geef geen codes of wachtwoorden door."]
+];
+
+const safety=["Volledige naam","Adres","Telefoonnummer","BSN of leerlingnummer","Wachtwoord, pincode of code","Bank, betaling of geld","Privéfoto’s, dreiging of schaamte","Medische of heel persoonlijke informatie"];
+const quiz=[
+["Wat doet AI in deze lessen vooral?",["Helpen en meedenken","Altijd gelijk hebben","Betalen","Officiële beslissingen nemen"],0,"AI helpt. Jij controleert."],
+["Wat deel je nooit met AI?",["Een algemene vraag","Je pincode","Een oefenvraag","Een voorbeeldsituatie"],1,"Pincodes en wachtwoorden blijven geheim."],
+["Wat is een goede prompt?",["Maak ding","Help mij een korte brief maken voor supermarkt in makkelijke taal","Doe alles","Schrijf gewoon"],1,"Een goede prompt is duidelijk en compleet."],
+["Wat is een alarmsignaal?",["Rustig advies","Nu betalen en geheim houden","Een docent die uitleg geeft","Een oefenvraag"],1,"Druk en geheimhouding zijn gevaarlijk."],
+["Wat doe je bij afpersing?",["Betalen","Meer sturen","Stoppen, bewijs bewaren, hulp vragen","Geheim houden"],2,"Vraag hulp en betaal niet."],
+["Wat doe je met een verdachte link?",["Klikken","Doorsturen","Niet klikken en hulp vragen","Invullen"],2,"Klik niet op verdachte links."],
+["Kan een video nep zijn door AI?",["Ja","Nee","Alleen in films","Alleen bij volwassenen"],0,"Deepfakes kunnen echt lijken."],
+["Wat controleer je bij een aanvraag?",["Officiële website","Alleen AI","Een willekeurige link","Niets"],0,"Gebruik officiële bronnen."],
+["Mag AI je praktijkveiligheid bepalen?",["Ja altijd","Nee, docent en regels blijven leidend","Alleen thuis","Als het snel moet"],1,"Praktijkveiligheid controleer je met de docent."],
+["Wanneer vraag je hulp?",["Bij dreiging, geld, schaamte of twijfel","Nooit","Na betaling","Alleen als AI dat zegt"],0,"Twijfel betekent: hulp vragen."]
+];
+
+function showTab(id){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.getElementById(id).classList.add("active");let b=document.querySelector('.tab[data-target="'+id+'"]');if(b)b.classList.add("active");scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.target));
+
+function renderLessons(){
+document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>{
+let v=videos[l.video];
+return `<details ${i==0?"open":""}><summary>${l.title}</summary>
+<p class="meta"><strong>Doel:</strong> ${l.goal}</p>
+<div class="box"><h4>Korte uitleg</h4><p>${l.theory}</p></div>
+<div class="box"><h4>Gesprek</h4><ul>${l.talk.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+<div class="video"><h4>Video: ${v.titel}</h4><p>${v.waarom}</p><p><strong>Kijkvraag:</strong> ${l.kijk}</p><p class="note">${v.letop}</p><a href="${v.url}" target="_blank" rel="noopener">Bekijk video</a></div>
+<div class="box"><h4>Opdrachten</h4><ol>${l.tasks.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+<div class="status safe">Terugkoppeling: ${l.back}</div>
+<div class="status warn">Exit-ticket: ${l.exit}</div>
+</details>`}).join("")
+}
+function renderVideos(){document.getElementById("videoList").innerHTML=videos.map(v=>`<div class="scenario"><span class="tag">Les ${v.les}</span><h3>${v.titel}</h3><p>${v.waarom}</p><p><strong>Let op:</strong> ${v.letop}</p><a class="btn" href="${v.url}" target="_blank" rel="noopener">Open video</a></div>`).join("")}
+function renderScenarios(){document.getElementById("scenarioGrid").innerHTML=scenarios.map(s=>`<div class="scenario"><span class="tag">${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p><div class="status warn">${s[3]}</div></div>`).join("")}
+function renderSafety(){document.getElementById("safetyQuestions").innerHTML=safety.map((s,i)=>`<div class="box"><label>Staat er ${s.toLowerCase()} in?</label><select id="safe${i}"><option value="nee">Nee</option><option value="ja">Ja</option><option value="twijfel">Ik twijfel</option></select></div>`).join("")}
+function runSafetyCheck(){let r=0,d=0;safety.forEach((_,i)=>{let v=document.getElementById("safe"+i).value;if(v=="ja")r++;if(v=="twijfel")d++});let out=document.getElementById("safetyResult");out.innerHTML=r?'<div class="status danger">Stop. Haal gevoelige informatie weg. Vraag hulp als het gaat over geld, dreiging, foto’s, codes of privéproblemen.</div>':d?'<div class="status warn">Twijfel. Laat je tekst eerst controleren door docent, ouder of mentor.</div>':'<div class="status safe">Goed. Je tekst lijkt veilig genoeg als algemene AI-vraag. Blijf controleren.</div>'}
+function resetSafety(){safety.forEach((_,i)=>document.getElementById("safe"+i).value="nee");document.getElementById("safetyResult").innerHTML=""}
+function makePrompt(){let t=pmTask.value,s=pmSituation.value.trim()||"[vul jouw situatie in zonder privégegevens]",f=pmFormat.value,to=pmTone.value;promptOutput.textContent=`Jij bent een rustige en duidelijke hulp voor een leerling van 15 jaar in het Praktijkonderwijs.
+
+Taak: ${t}.
+Situatie: ${s}.
+Gewenste vorm: ${f}.
+Taal: ${to}.
+
+Belangrijk:
+- Stel eerst vragen als informatie mist.
+- Gebruik korte zinnen.
+- Geef praktische stappen.
+- Waarschuw bij persoonlijke gegevens, geldzaken, druk of onveilige keuzes.
+- Geef onderaan een controlelijst: wat moet ik zelf nog controleren?`}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>alert("Gekopieerd."))}
+let order=[],cur=0,score=0,answered=false;
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function restartQuiz(){order=shuffle([...Array(quiz.length).keys()]);cur=0;score=0;answered=false;total.textContent=quiz.length;scoreEl();renderQ()}
+function scoreEl(){document.getElementById("score").textContent=score}
+function renderQ(){answered=false;quizProgress.style.width=Math.round(cur/quiz.length*100)+"%";let q=quiz[order[cur]];quizCard.innerHTML=`<h3>Vraag ${cur+1} van ${quiz.length}</h3><p><strong>${q[0]}</strong></p>${q[1].map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join("")}<div id="fb"></div>`}
+function answer(i){if(answered)return;answered=true;let q=quiz[order[cur]],bs=document.querySelectorAll(".answer");bs.forEach((b,idx)=>{if(idx==q[2])b.classList.add("correct");if(idx==i&&i!=q[2])b.classList.add("wrong")});if(i==q[2]){score++;scoreEl()}fb.innerHTML=`<div class="status ${i==q[2]?"safe":"warn"}">${i==q[2]?"Goed.":"Nog niet goed."} ${q[3]}</div>`}
+function nextQuestion(){if(cur<quiz.length-1){cur++;renderQ()}else{quizProgress.style.width="100%";let pct=Math.round(score/quiz.length*100);quizCard.innerHTML=`<h3>Klaar</h3><p>Score: <strong>${score}/${quiz.length}</strong> (${pct}%).</p><div class="status ${pct>=80?"safe":"warn"}">${pct>=80?"Goed gedaan.":"Oefen nog een keer."}</div>`}}
+renderLessons();renderVideos();renderScenarios();renderSafety();restartQuiz();
+</script>
+</body></html>
